@@ -1,103 +1,182 @@
 **[🏠 Início](Home)**
 
-### Primeiros Passos
+### Começando
 
 <details>
-<summary><a href="01_build_e_empacotamento">Build & .mod/.mif</a></summary>
+<summary><a href="01_primeiros_passos">Primeiros passos</a></summary>
 
-- [Build para Zeebo](01_build_e_empacotamento#1-build-para-zeebo-arm-none-eabi-g--elf2mod--cifc)
-- [Build para Windows](01_build_e_empacotamento#2-build-para-windows-msvc-2022-x64)
-- [Criando um Novo Jogo](01_build_e_empacotamento#3-criando-um-novo-jogo-c-c99-lua-ou-rust)
-- [Flags de Compilação Importantes](01_build_e_empacotamento#4-flags-de-compilação-importantes-confighpp)
-- [Opções CMake e exemplos](01_build_e_empacotamento#opções-cmake-e-exemplos)
+- [O que precisa estar instalado](01_primeiros_passos#o-que-precisa-estar-instalado)
+- [Etapa 1: conferir o ambiente e compilar o exemplo C++](01_primeiros_passos#etapa-1-conferir-o-ambiente-e-compilar-o-exemplo-c)
+- [Etapa 2: rodar no Windows e reconhecer a tela](01_primeiros_passos#etapa-2-rodar-no-windows-e-reconhecer-a-tela)
+- [Etapa 3: ler o main.cpp e entender os três pontos](01_primeiros_passos#etapa-3-ler-o-maincpp-e-entender-os-três-pontos)
+- [Etapa 4: trocar algo pequeno e ver a mudança](01_primeiros_passos#etapa-4-trocar-algo-pequeno-e-ver-a-mudança)
+- [Etapa 5: empacotar o .mod e o .mif para o Zeebo](01_primeiros_passos#etapa-5-empacotar-o-mod-e-o-mif-para-o-zeebo)
+- [Etapa 6: o mesmo app em C99, Lua e Rust](01_primeiros_passos#etapa-6-o-mesmo-app-em-c99-lua-e-rust)
+- [Etapa 7: para onde ir depois](01_primeiros_passos#etapa-7-para-onde-ir-depois)
+- [Se algo der errado](01_primeiros_passos#se-algo-der-errado)
+
+</details>
+<details>
+<summary><a href="02_build_e_empacotamento">Build e empacotamento</a></summary>
+
+- [Visão rápida](02_build_e_empacotamento#visão-rápida)
+- [Pré-requisitos](02_build_e_empacotamento#pré-requisitos)
+- [Conceitos](02_build_e_empacotamento#conceitos)
+- [Uso passo a passo](02_build_e_empacotamento#uso-passo-a-passo)
+- [Referência da API](02_build_e_empacotamento#referência-da-api)
+- [Limites e armadilhas](02_build_e_empacotamento#limites-e-armadilhas)
+- [Erros comuns](02_build_e_empacotamento#erros-comuns)
+- [Veja também](02_build_e_empacotamento#veja-também)
 
 </details>
 
 ### Engine
 
 <details>
-<summary><a href="02_core_e_async">Core & Assíncrono</a></summary>
+<summary><a href="03_core_e_async">Core e assíncrono</a></summary>
 
-- [Ciclo de Vida da Aplicação](02_core_e_async#1-ciclo-de-vida-da-aplicação-application--iappdelegate)
-- [Tempo e Timers](02_core_e_async#2-tempo-e-timers-clock--frametimer)
-- [Matemática em Ponto Fixo](02_core_e_async#3-matemática-em-ponto-fixo-fixed16)
-- [Threads, Sinais e Callbacks Assíncronos](02_core_e_async#4-threads-sinais-e-callbacks-assíncronos)
-- [Informações do Sistema](02_core_e_async#5-informações-do-sistema-systeminfo)
-- [Detecção de gamepad](02_core_e_async#detecção-de-gamepad-obrigatória-no-zeebo)
-
-</details>
-<details>
-<summary><a href="03_debug_e_profiler">Debug & Profiler</a></summary>
-
-- [Debug Overlay In-Game](03_debug_e_profiler#1-debug-overlay-in-game-debugoverlay)
-- [Alocadores Rastreados](03_debug_e_profiler#2-alocadores-rastreados-memorytracker)
-- [Sistema de Logs](03_debug_e_profiler#3-sistema-de-logs-logger)
-- [Sinks de log e FileLogSink](03_debug_e_profiler#sinks-de-log-e-filelogsink)
+- [Visão rápida](03_core_e_async#visão-rápida)
+- [Pré-requisitos](03_core_e_async#pré-requisitos)
+- [Conceitos](03_core_e_async#conceitos)
+- [Uso passo a passo](03_core_e_async#uso-passo-a-passo)
+- [Referência da API](03_core_e_async#referência-da-api)
+- [Limites e armadilhas](03_core_e_async#limites-e-armadilhas)
+- [Erros comuns](03_core_e_async#erros-comuns)
+- [Veja também](03_core_e_async#veja-também)
 
 </details>
 <details>
-<summary><a href="04_input_controles">Input & Controles</a></summary>
+<summary><a href="04_debug_e_profiler">Debug e profiler</a></summary>
 
-- [Mapeamento Oficial de Botões](04_input_controles#1-mapeamento-oficial-de-botões-11-com-aeehidbuttonsh)
-- [Consultando Estados por Frame](04_input_controles#2-consultando-estados-por-frame-zero-alocação)
-- [Analógicos, Deadzones, Movimento e Rumble](04_input_controles#3-analógicos-deadzones-movimento-boomerang-e-rumble)
-- [Teclado e Mouse HID](04_input_controles#4-teclado-e-mouse-hid-keyboardmousemanager)
-- [Home, Start e AVK_CLR](04_input_controles#home-start-e-avk_clr)
-- [Teclado Virtual em Tela](04_input_controles#5-teclado-virtual-em-tela-virtualkeyboard)
-
-</details>
-<details>
-<summary><a href="05_graficos_3d_e_2d">Gráficos 3D & 2D</a></summary>
-
-- [Contexto EGL / WGL](05_graficos_3d_e_2d#1-contexto-egl--wgl-glcontext)
-- [Pipeline Renderer Completo](05_graficos_3d_e_2d#2-pipeline-renderer-completo-opengl-es-11)
-- [Texturas e Buffers com Tracking de VRAM](05_graficos_3d_e_2d#3-texturas-texture-e-buffers-meshbuffer-com-tracking-de-vram)
-- [HUD 2D, Decodificação de Imagens e Sprites Nativos](05_graficos_3d_e_2d#4-hud-2d-decodificação-de-imagens-e-sprites-nativos)
-- [graphics::Frame](05_graficos_3d_e_2d#graphicsframe-zsdkgraphicsframehpp)
-- [Robustez de GL](05_graficos_3d_e_2d#robustez-de-gl)
-- [ATITC](05_graficos_3d_e_2d#atitc-texturecreatefromatitc)
+- [Visão rápida](04_debug_e_profiler#visão-rápida)
+- [Pré-requisitos](04_debug_e_profiler#pré-requisitos)
+- [Conceitos](04_debug_e_profiler#conceitos)
+- [Uso passo a passo](04_debug_e_profiler#uso-passo-a-passo)
+- [Referência da API](04_debug_e_profiler#referência-da-api)
+- [Limites e armadilhas](04_debug_e_profiler#limites-e-armadilhas)
+- [Erros comuns](04_debug_e_profiler#erros-comuns)
+- [Veja também](04_debug_e_profiler#veja-também)
 
 </details>
 <details>
-<summary><a href="06_filesystem_e_savegame">Filesystem & Save</a></summary>
+<summary><a href="05_input_controles">Input e controles</a></summary>
 
-- [Filesystem & Proteção contra Escrita na NAND](06_filesystem_e_savegame#1-filesystem--proteção-contra-escrita-na-nand-zsdk_nand_write_guard)
-- [Sistema udata & SaveGame](06_filesystem_e_savegame#2-sistema-udata--savegame-savegamemanager)
-- [Descompressão, Cache e Banco de Dados](06_filesystem_e_savegame#3-descompressão-cache-e-banco-de-dados)
-- [Vfs — prefixos de montagem](06_filesystem_e_savegame#vfs--prefixos-de-montagem-zsdkfsvfshpp)
-- [Save assíncrono](06_filesystem_e_savegame#save-assíncrono-savegamemanagerbeginsaveslot--pumpasync)
-- [Atomicidade e espaço livre](06_filesystem_e_savegame#atomicidade-e-espaço-livre)
+- [Visão rápida](05_input_controles#visão-rápida)
+- [Pré-requisitos](05_input_controles#pré-requisitos)
+- [Conceitos](05_input_controles#conceitos)
+- [Uso passo a passo](05_input_controles#uso-passo-a-passo)
+- [Referência da API](05_input_controles#referência-da-api)
+- [Limites e armadilhas](05_input_controles#limites-e-armadilhas)
+- [Erros comuns](05_input_controles#erros-comuns)
+- [Veja também](05_input_controles#veja-também)
 
 </details>
 <details>
-<summary><a href="07_audio_rede_seguranca">Áudio, Rede & Crypto</a></summary>
+<summary><a href="06_graficos_3d_e_2d">Gráficos 3D e 2D</a></summary>
 
-- [Áudio & Streaming](07_audio_rede_seguranca#1-áudio--streaming-mediastream-soundeffect-audioengine)
-- [Rede, HTTP e Bluetooth](07_audio_rede_seguranca#2-rede-http-e-bluetooth)
-- [Segurança, Criptografia e Licença](07_audio_rede_seguranca#3-segurança-criptografia-e-licença)
+- [Visão rápida](06_graficos_3d_e_2d#visão-rápida)
+- [Pré-requisitos](06_graficos_3d_e_2d#pré-requisitos)
+- [Conceitos](06_graficos_3d_e_2d#conceitos)
+- [Uso passo a passo](06_graficos_3d_e_2d#uso-passo-a-passo)
+- [Referência da API](06_graficos_3d_e_2d#referência-da-api)
+- [Limites e armadilhas](06_graficos_3d_e_2d#limites-e-armadilhas)
+- [Erros comuns](06_graficos_3d_e_2d#erros-comuns)
+- [Veja também](06_graficos_3d_e_2d#veja-também)
+
+</details>
+<details>
+<summary><a href="07_filesystem_e_savegame">Filesystem e save</a></summary>
+
+- [Visão rápida](07_filesystem_e_savegame#visão-rápida)
+- [Pré-requisitos](07_filesystem_e_savegame#pré-requisitos)
+- [Conceitos](07_filesystem_e_savegame#conceitos)
+- [Uso passo a passo](07_filesystem_e_savegame#uso-passo-a-passo)
+- [Referência da API](07_filesystem_e_savegame#referência-da-api)
+- [Limites e armadilhas](07_filesystem_e_savegame#limites-e-armadilhas)
+- [Erros comuns](07_filesystem_e_savegame#erros-comuns)
+- [Veja também](07_filesystem_e_savegame#veja-também)
+
+</details>
+<details>
+<summary><a href="08_audio_rede_seguranca">Áudio, rede e segurança</a></summary>
+
+- [Visão rápida](08_audio_rede_seguranca#visão-rápida)
+- [Pré-requisitos](08_audio_rede_seguranca#pré-requisitos)
+- [Áudio](08_audio_rede_seguranca#áudio)
+- [Rede](08_audio_rede_seguranca#rede)
+- [Segurança](08_audio_rede_seguranca#segurança)
+- [Veja também](08_audio_rede_seguranca#veja-também)
 
 </details>
 
 ### Linguagens
 
 <details>
-<summary><a href="08_scripting_lua">Scripting Lua</a></summary>
+<summary><a href="09_scripting_lua">Scripting Lua</a></summary>
 
-- [Sandbox](08_scripting_lua#sandbox)
-- [Contrato do script](08_scripting_lua#contrato-do-script-tudo-opcional)
-- [API](08_scripting_lua#api)
-- [Uso em C++](08_scripting_lua#uso-em-c)
-- [Scripts em arquivo, require e print](08_scripting_lua#scripts-em-arquivo-require-e-print)
-- [Relação com os bindings bindings/lua](08_scripting_lua#relação-com-os-bindings-bindingslua)
+- [Visão rápida](09_scripting_lua#visão-rápida)
+- [Pré-requisitos](09_scripting_lua#pré-requisitos)
+- [Conceitos](09_scripting_lua#conceitos)
+- [Uso passo a passo](09_scripting_lua#uso-passo-a-passo)
+- [Referência da API](09_scripting_lua#referência-da-api)
+- [Limites e armadilhas](09_scripting_lua#limites-e-armadilhas)
+- [Erros comuns](09_scripting_lua#erros-comuns)
+- [Veja também](09_scripting_lua#veja-também)
 
 </details>
 <details>
-<summary><a href="Bindings">C ABI & Bindings</a></summary>
+<summary><a href="Bindings">Bindings C, Lua e Rust</a></summary>
 
-- [Arquitetura em Camadas](Bindings#arquitetura-em-camadas)
-- [Estrutura de Pastas](Bindings#estrutura-de-pastas)
-- [Uso Rápido](Bindings#uso-rápido)
-- [Rust](Bindings#rust-no_std)
+- [Visão rápida](Bindings#visão-rápida)
+- [Pré-requisitos](Bindings#pré-requisitos)
+- [Conceitos](Bindings#conceitos)
+- [Referência da API](Bindings#referência-da-api)
+- [O verificador de paridade](Bindings#o-verificador-de-paridade)
+- [Binding Lua](Bindings#binding-lua)
+- [Binding Rust](Bindings#binding-rust)
+- [Como portar uma função nova](Bindings#como-portar-uma-função-nova)
+- [Limites e armadilhas](Bindings#limites-e-armadilhas)
+- [Veja também](Bindings#veja-também)
+
+</details>
+
+### Arquitetura e referência
+
+<details>
+<summary><a href="10_arquitetura_e_portabilidade">Arquitetura e portabilidade</a></summary>
+
+- [Visão rápida](10_arquitetura_e_portabilidade#visão-rápida)
+- [O hardware que define o desenho](10_arquitetura_e_portabilidade#o-hardware-que-define-o-desenho)
+- [As camadas da SDK](10_arquitetura_e_portabilidade#as-camadas-da-sdk)
+- [O papel dos headers em relação à performance](10_arquitetura_e_portabilidade#o-papel-dos-headers-em-relação-à-performance)
+- [Determinismo e custo previsível](10_arquitetura_e_portabilidade#determinismo-e-custo-previsível)
+- [Limites conhecidos](10_arquitetura_e_portabilidade#limites-conhecidos)
+- [Por que não há camada de abstração sobre a ABI C](10_arquitetura_e_portabilidade#por-que-não-há-camada-de-abstração-sobre-a-abi-c)
+- [Veja também](10_arquitetura_e_portabilidade#veja-também)
+
+</details>
+<details>
+<summary><a href="11_referencia_da_api">Referência da API</a></summary>
+
+- [Convenções da API](11_referencia_da_api#convenções-da-api)
+- [Mapa de headers](11_referencia_da_api#mapa-de-headers)
+- [ABI C99](11_referencia_da_api#abi-c99)
+- [Macros de configuração](11_referencia_da_api#macros-de-configuração)
+- [Opções CMake](11_referencia_da_api#opções-cmake)
+- [Constantes que você vai encontrar](11_referencia_da_api#constantes-que-você-vai-encontrar)
+- [Veja também](11_referencia_da_api#veja-também)
+
+</details>
+<details>
+<summary><a href="12_solucao_de_problemas">Solução de problemas</a></summary>
+
+- [Visão rápida](12_solucao_de_problemas#visão-rápida)
+- [Conceitos](12_solucao_de_problemas#conceitos)
+- [Uso passo a passo](12_solucao_de_problemas#uso-passo-a-passo)
+- [Referência da API](12_solucao_de_problemas#referência-da-api)
+- [Limites e armadilhas](12_solucao_de_problemas#limites-e-armadilhas)
+- [Erros comuns](12_solucao_de_problemas#erros-comuns)
+- [Veja também](12_solucao_de_problemas#veja-também)
 
 </details>
 
